@@ -29,7 +29,7 @@ Considering the example HKDSE result, there is a 2x weighting for English and 1.
 
 After calculating the weighted score for subjects, the program will proceed to determine if the subjects meet the entry requirements of the institution and the course. The non-weighted score will be used in this step. If the requirements were not met, the program will return a change of -1, indicating that there is no chance to admit to that program.
 
-As for the example, JS1212 require the student to achieve at least level 3 in Mathematics and level 3 in one of the these subjects: Physics / Integrated Science / Combined Science (with Physics). The example student matches the minimum requirements, so the calculator will proceed the next step.
+As for the example, JS1212 require the student to achieve at least level 3 in Mathematics and level 3 in one of the these subjects: Physics / Integrated Science / Combined Science (with Physics). The example student matches the minimum requirements, so the program will proceed the next step.
 
 The program will start calculating the admission score according to the sequence defined in ```countedSubjects``` array. In this example, the item ```"main"``` will first be considered. According to [definitions](https://github.com/getYourFlag/jupas-score-calculator/wiki/Structure-of-Course-Data), the ```"main"``` option will include all 4 main subjects in the admission score. Hence, the admission score is now 5 + 6 + 6 + 4 = 21. Then, the item ```"2"``` will be considered. This item will instruct the program to add the best 2 subjects in the remaining subjects. Since there are only 2 subjects left, all of them will be included in the admission score. The final admission score is 21 + 5 + 3 = 29.
 

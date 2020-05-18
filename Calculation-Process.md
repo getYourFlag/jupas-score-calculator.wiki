@@ -43,4 +43,6 @@ After getting the admission score, it will be compared to the predicted admissio
 |Higher than or equal to minimum|低 (Low)|
 |Lower than minimum score|渺茫 (Almost impossible)|
 
+In the example, The admission score 29 is higher than median, but not higher than the upper quartile as estimated. Hence the chance for entering the course is High (高).
+
 The program will repeat the above steps for each course. Then, the calculated chances will be delivered to the Results page for display.

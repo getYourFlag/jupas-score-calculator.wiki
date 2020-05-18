@@ -1,27 +1,26 @@
-Each course was constructed into an object, stored under an object in src/data/courseData.json. Take JS1215 as an example:
+Each course was constructed into an object, stored under an object in src/data/courseData.json. Take JS4601 as an example (some keys were removed for easier reading):
 ```javascript
-    "1215": {
-        "code": "JS1215",
-        "school": "CityU",
-        "name": "理學士(測量學)",
-        "engName": "BSc Surveying",
+    "4601": {
+        "code": "JS4601",
+        "school": "CU",
+        "name": "理學",
+        "engName": "Science",
         "requirements": {
-            "chinese": 3,
-            "english": 3,
-            "ls": 2,
-            "maths": 3,
-            "CSCP Phy CSBP IS": 3
+            "Bio Phy CSBP aMaths CSCP CSBC Chem IS": 3
         },
         "scores": {
-            "median": 28,
-            "lq": 28
+            "uq": 40,
+            "median": 38,
+            "lq": 36
         },
-        "countedSubjects": ["main", 2],
+        "countedSubjects": [5],
         "weighting": {
-            "english": 2,
-            "maths": 1.5
+            "english": 1.5,
+            "chinese": 1.5,
+            "maths": 2,
+            .......
         },
-        "notice": "本學科為2019年聯招學科JS1201之分拆學科，參考收生分數取自上年之綜合學科。"
+        "specifications": { "discardOtherLang": true, "weightingLimit": 3 }
 ```
 The key for the course object is its course code in jupas (without the JS prefix).
 
@@ -67,11 +66,22 @@ The subjects to be counted in the admission score for the course. The calculator
 |"{subject}"|The corresponding subject|
 |"{subjectA} {subjectB}"|The best subject among the listed ones (separated by spaces)|
 |"{subject}:{ratio}"|Select the grade of the subject, then multiple by the ratio before adding to admission score|
-|"{subjectA} {subjectB}:{ratio}|Find the best subject after weighting as noted by ratio, then add the weighted score to admission score|
-|"{subjectA} {subjectB}:{ratioA}/{subjectC}:{ratioB}|Find the best subject after weighting by the respective ratio (Subjects A & B will multiply ratioA, Subject C will multiply ratio B), then add the weighted score to admission score|
+|"{subjectA} {subjectB}:{ratio}"|Find the best subject after weighting as noted by ratio, then add the weighted score to admission score|
+|"{subjectA} {subjectB}:{ratioA}/{subjectC}:{ratioB}"|Find the best subject after weighting by the respective ratio (Subjects A & B will multiply ratioA, Subject C will multiply ratio B), then add the weighted score to admission score|
 
 * **weighting (type: object)**:
 The weighting applied to the subject grades before calculating the admission scores. Each key-value pair represents the subject and the weighting respectively.
+
+* **specifications (type: object)**:
+Special considerations when calculating the admission scores, which changes the general behavior of the calculator as listed in the default value. The valid keys for the object are listed below:
+
+|key|value|Meaning|
+|---|-----|-------|
+| aMaths | 'discard' / 'half-maths' / 'selective' | Changes the consideration of M1/M2 subject grade during calculation. By default M1/M2 will be treated as an elective subject. Choosing 'discard' will make the program ignore the grade at all in following calculation. Choosing 'half-maths' will mix M1/M2 grade into compulsory Maths grade with 50%/50% ratio. Choosing 'selective' will make the program substitute the compulsory Mathematics grade with the M1/M2 grade if M1/M2 grade is higher |
+| discardOtherLang | true / false | Do not count the score for other languages, defaults to false |
+| bonusFor5 | true / false | Add additional bonus points for each grade above 5 (5.5 for Level 5, 7 for Level 5*, 8.5 for Level 5**), defaults to false |
+| minimumScore | (a number) | Sets the minimum admission score required for entering the program |
+| weightingLimit | (a number) | Sets the maximum number of subjects that could apply a higher weighting, the calculator will select the best X subjects to apply the weighting if this value is set |
 
 * **notice (type: string, optional)**:
 The notice to be shown in the results table. Courses with notice will be shown with a pale red background in results table. A modal with the notice will be displayed when the user clicks on the subject name.

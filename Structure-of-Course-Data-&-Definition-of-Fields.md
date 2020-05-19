@@ -59,7 +59,7 @@ A special value `minimumScore` can be set here. If do so, the program will calcu
 * **scores (type: object)**:
 
 Stores the predicted admission score of the course. There are four accepted keys: `uq` (Upper quartile), `median`, `lq` (Lower quartile) and `min` (Minimum score). `median` and `lq` is required for each course, while `uq` and `min` are optional. If `uq` or `min` was not given, the calculator will predict the `uq` and `min` scores by the difference between `median` and `lq` automatically.
-> If `median` and `lq` has the same score, the differences will be determined by a floor division of `lq` by 20.
+> If `median` and `lq` has the same score, the differences will be determined by a floor division of `median` by 20.
 
 * **countedSubjects (type: array)**:
 The subjects to be counted in the admission score for the course. The calculator will add the scores of the corresponding subjects by the order of the array, and exclude the calculated subjects as calculation continues. The valid values for the array is listed below:

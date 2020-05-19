@@ -67,12 +67,12 @@ The subjects to be counted in the admission score for the course. The calculator
 |Values|Meaning|
 |------|-------|
 |1-6 (Number)|The best X subjects as indicated|
-|"main"|Four main subjects (Chinese, English, Mathematics, Liberal Studies|
-|"{subject}"|The corresponding subject|
-|"{subjectA} {subjectB}"|The best subject among the listed ones (separated by spaces)|
-|"{subject}:{ratio}"|Select the grade of the subject, then multiple by the ratio before adding to admission score|
-|"{subjectA} {subjectB}:{ratio}"|Find the best subject after weighting as noted by ratio, then add the weighted score to admission score|
-|"{subjectA} {subjectB}:{ratioA}/{subjectC}:{ratioB}"|Find the best subject after weighting by the respective ratio (Subjects A & B will multiply ratioA, Subject C will multiply ratio B), then add the weighted score to admission score|
+|`"main"`|Four main subjects (Chinese, English, Mathematics, Liberal Studies|
+|`"{subject}"`|The corresponding subject|
+|`"{subjectA} {subjectB}"`|The best subject among the listed ones (separated by spaces)|
+|`"{subject}:{ratio}"`|Select the grade of the subject, then multiple by the ratio before adding to admission score|
+|`"{subjectA} {subjectB}:{ratio}"`|Find the best subject after weighting as noted by ratio, then add the weighted score to admission score|
+|`"{subjectA} {subjectB}:{ratioA}/{subjectC}:{ratioB}"`|Find the best subject after weighting by the respective ratio (Subjects A & B will multiply ratioA, Subject C will multiply ratio B), then add the weighted score to admission score|
 
 * **weighting (type: object)**:
 The weighting applied to the subject grades before calculating the admission scores. Each key-value pair represents the subject and the weighting respectively.
@@ -82,9 +82,11 @@ Special considerations when calculating the admission scores, which changes the 
 
 |key|value|Meaning|
 |---|-----|-------|
-| aMaths | 'discard' / 'half-maths' / 'selective' | Changes the consideration of M1/M2 subject grade during calculation. By default M1/M2 will be treated as an elective subject. Choosing 'discard' will make the program ignore the grade at all in following calculation. Choosing 'half-maths' will mix M1/M2 grade into compulsory Maths grade with 50%/50% ratio. Choosing 'selective' will make the program substitute the compulsory Mathematics grade with the M1/M2 grade if M1/M2 grade is higher |
-| discardOtherLang | true / false | Do not count the score for other languages, defaults to false |
-| bonusFor5 | true / false | Add additional bonus points for each grade above 5 (5.5 for Level 5, 7 for Level 5*, 8.5 for Level 5**), defaults to false |
+| aMaths | `'discard'` 
+ `'half-maths'` 
+ `'selective'` | Changes the consideration of M1/M2 subject grade during calculation. By default M1/M2 will be treated as an elective subject. Choosing 'discard' will make the program ignore the grade at all in following calculation. Choosing 'half-maths' will mix M1/M2 grade into compulsory Maths grade with 50%/50% ratio. Choosing 'selective' will make the program substitute the compulsory Mathematics grade with the M1/M2 grade if M1/M2 grade is higher |
+| discardOtherLang | `true` / `false` | Do not count the score for other languages, defaults to false |
+| bonusFor5 | `true` / `false` | Add additional bonus points for each grade above 5 (5.5 for Level 5, 7 for Level 5*, 8.5 for Level 5**), defaults to false |
 | weightingLimit | (a number) | Sets the maximum number of subjects that could apply a higher weighting, the calculator will select the best X subjects to apply the weighting if this value is set |
 
 * **notice (type: string, optional)**:

@@ -82,9 +82,7 @@ Special considerations when calculating the admission scores, which changes the 
 
 |key|value|Meaning|
 |---|-----|-------|
-| aMaths | `'discard'` 
- `'half-maths'` 
- `'selective'` | Changes the consideration of M1/M2 subject grade during calculation. By default M1/M2 will be treated as an elective subject. Choosing 'discard' will make the program ignore the grade at all in following calculation. Choosing 'half-maths' will mix M1/M2 grade into compulsory Maths grade with 50%/50% ratio. Choosing 'selective' will make the program substitute the compulsory Mathematics grade with the M1/M2 grade if M1/M2 grade is higher |
+| aMaths | `'discard'` / `'half-maths'` / `'selective'` | Changes the consideration of M1/M2 subject grade during calculation. By default M1/M2 will be treated as an elective subject. Choosing 'discard' will make the program ignore the grade at all in following calculation. Choosing 'half-maths' will mix M1/M2 grade into compulsory Maths grade with 50%/50% ratio. Choosing 'selective' will make the program substitute the compulsory Mathematics grade with the M1/M2 grade if M1/M2 grade is higher |
 | discardOtherLang | `true` / `false` | Do not count the score for other languages, defaults to false |
 | bonusFor5 | `true` / `false` | Add additional bonus points for each grade above 5 (5.5 for Level 5, 7 for Level 5*, 8.5 for Level 5**), defaults to false |
 | weightingLimit | (a number) | Sets the maximum number of subjects that could apply a higher weighting, the calculator will select the best X subjects to apply the weighting if this value is set |

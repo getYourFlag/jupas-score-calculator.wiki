@@ -31,20 +31,20 @@ The purpose of each key in the course object is listed as follows:
 
 |school|code|
 |------|----|
-|The University of Hong Kong|HKU|
-|The Chinese University of Hong Kong|CU|
-|The Hong Kong University of Science and Technology|UST|
-|City University of Hong Kong|CityU|
-|The Hong Kong Polytechnic University|PolyU|
-|Hong Kong Baptist University|BU|
-|Lingnan University|LU|
-|The Education University of Hong Kong|EDU|
-|The Open University of Hong Kong|OU / OU_SSSDP (Depending on course type)|
-|Caritas Institute of Higher Education|CIHK_SSSDP|
-|Chu Hai College of Higher Education|CHC_SSSDP|
-|The Hang Seng University of Hong Kong|HSU_SSSDP|
-|Tung Wah College|TWC_SSSDP|
-|Technological and Higher Education Institute of Hong Kong, Vocational Training Council|VTC_SSSDP|
+|The University of Hong Kong|`HKU`|
+|The Chinese University of Hong Kong|`CU`|
+|The Hong Kong University of Science and Technology|`UST`|
+|City University of Hong Kong|`CityU`|
+|The Hong Kong Polytechnic University|`PolyU`|
+|Hong Kong Baptist University|`BU`|
+|Lingnan University|`LU`|
+|The Education University of Hong Kong|`EDU`|
+|The Open University of Hong Kong|`OU` / `OU_SSSDP` (Depending on course type)|
+|Caritas Institute of Higher Education|`CIHK_SSSDP`|
+|Chu Hai College of Higher Education|`CHC_SSSDP`|
+|The Hang Seng University of Hong Kong|`HSU_SSSDP`|
+|Tung Wah College|`TWC_SSSDP`|
+|Technological and Higher Education Institute of Hong Kong, Vocational Training Council|`VTC_SSSDP`|
 
 * **name / engName (type: string)**: Chinese name and English name of the course respectively.
 * **requirements (type: object)**: 

@@ -48,11 +48,16 @@ The purpose of each key in the course object is listed as follows:
 
 * **name / engName (type: string)**: Chinese name and English name of the course respectively.
 * **requirements (type: object)**: 
-The minimum entrance requirements to enter the program. The institution's general entrance requirements is not needed in this object, as it would be determined automatically by the "school" variable. 
+
+The minimum entrance requirements to enter the course. The institution's general entrance criteria is not needed in this object, as it would be determined automatically by the `school` variable. 
 Each required subject and the corresponding grade forms a key-value pair. 
-Multiple subjects can be specified in one key. If do so, the calculator will consider the requirement as fulfilled as long as one of the listed subject meets the grade requirement.
+
+Multiple subjects can be specified in one key. If do so, the program will consider the requirement as fulfilled as long as one of the listed subject meets the grade requirement.
+
+A special value `minimumScore` can be set here. If do so, the program will calculate the score of best 7 subjects. If the total score of best 7 subjects is lower than the `minimumScore`, the program will return a -1 chance.
 
 * **scores (type: object)**:
+
 Stores the predicted admission score of the course. There are four accepted keys: uq (Upper quartile), median, lq (Lower quartile) and min (Minimum score). median and lq is required for each course, while uq and min are optional. If uq or min was not given, the calculator will predict the uq and min scores by the difference between median and lq automatically.
 > If median and lq has the same score, the differences will be determined by a floor division of lq by 20.
 
@@ -80,7 +85,6 @@ Special considerations when calculating the admission scores, which changes the 
 | aMaths | 'discard' / 'half-maths' / 'selective' | Changes the consideration of M1/M2 subject grade during calculation. By default M1/M2 will be treated as an elective subject. Choosing 'discard' will make the program ignore the grade at all in following calculation. Choosing 'half-maths' will mix M1/M2 grade into compulsory Maths grade with 50%/50% ratio. Choosing 'selective' will make the program substitute the compulsory Mathematics grade with the M1/M2 grade if M1/M2 grade is higher |
 | discardOtherLang | true / false | Do not count the score for other languages, defaults to false |
 | bonusFor5 | true / false | Add additional bonus points for each grade above 5 (5.5 for Level 5, 7 for Level 5*, 8.5 for Level 5**), defaults to false |
-| minimumScore | (a number) | Sets the minimum admission score required for entering the program |
 | weightingLimit | (a number) | Sets the maximum number of subjects that could apply a higher weighting, the calculator will select the best X subjects to apply the weighting if this value is set |
 
 * **notice (type: string, optional)**:
